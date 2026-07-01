@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   Merge Verdict — design tokens (the tribunal system)
+   Dark judgment-chamber palette. Orange energy (#ff5722) is the
+   primary; it matches the Hero3D shader so the animation layer
+   sits inside the same color system. Spacing scale is 4px-based.
+   ============================================================ */
+@theme {
+  /* surfaces */
+  --color-void: #07070a;
+  --color-chamber: #0e0f14;
+  --color-panel: #14161d;
+  --color-panel-2: #1b1e28;
+  --color-line: #262a36;
+
+  /* text */
+  --color-ink: #f4f2ee;
+  --color-ink-dim: #a7a9b4;
+  --color-ink-faint: #6b6e7c;
+
+  /* energy — matches Hero3D shader color1 */
+  --color-ember: #ff5722;
+  --color-ember-soft: #ff7a4d;
+  --color-ember-glow: #ff5722;
+
+  /* verdict semantics */
+  --color-pass: #35d29a;
+  --color-fail: #ff4d6d;
+  --color-pending: #ffb020;
+
+  /* spacing scale (4px base) */
+  --spacing-gutter: 1.5rem; /* 24px */
+  --spacing-block: 5rem; /* 80px section rhythm */
+
+  --radius-panel: 18px;
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* subtle grid + vignette texture for the chamber */
+.chamber-bg {
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(255, 87, 34, 0.14), transparent 60%),
+    radial-gradient(80% 60% at 85% 110%, rgba(255, 87, 34, 0.08), transparent 55%),
+    linear-gradient(180deg, var(--color-chamber), var(--color-void));
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 50% 30%, black, transparent 75%);
+  opacity: 0.25;
+}
+
+.ember-text {
+  color: var(--color-ember);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1;
+}
+
+.panel {
+  background: linear-gradient(180deg, var(--color-panel), var(--color-panel-2));
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(255, 87, 34, 0.35),
+    0 0 40px -8px rgba(255, 87, 34, 0.45);
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+.scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(255, 87, 34, 0.6), transparent);
+  height: 25%;
+  animation: scan 2.2s linear infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pending-dot {
+  animation: pulse-dot 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanline::after,
+  .pending-dot {
+    animation: none;
+  }
+}

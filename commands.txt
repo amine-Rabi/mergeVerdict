@@ -1,0 +1,31 @@
+# Merge Verdict — build commands (in order)
+# Run from the project root: merge-verdict/  (unless a different cwd is noted)
+
+# --- 1. Contract: install linter, lint the contract ---
+pip install genvm-linter
+genvm-lint check contracts/pr_judge.py --json
+
+# --- 2. Contract tests: install harness + pytest, run direct-mode tests ---
+pip install genlayer-test pytest
+pytest -q
+
+# (re-lint after edits + clean the generated artifacts dir)
+genvm-lint check contracts/pr_judge.py --json
+# PowerShell: remove artifacts dir if the test run created one
+#   if (Test-Path artifacts) { Remove-Item -Recurse -Force artifacts }
+
+# --- 3. Frontend: install deps + production build (cwd: web/) ---
+# run these inside the web/ directory
+#   cd web
+npm install
+npm run build
+
+# --- Deploy (NOT run yet — needs a funded DEPLOYER_PRIVATE_KEY on Bradbury) ---
+# from project root, after `cp .env.example .env` and setting the key:
+#   npm install          # root deps: genlayer-js, dotenv
+#   npm run deploy       # deploys to testnetBradbury, prints contract address
+#   npm run receipt 0x<txHash>   # recover address if the deploy wait timed out
+
+# --- Frontend dev server (run manually in your terminal) ---
+#   cd web
+#   npm run dev

@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env
+.env.local
+*.pem
+artifacts/
+__pycache__/
+.pytest_cache/
+GENLAYER-APP-GUIDE.md
